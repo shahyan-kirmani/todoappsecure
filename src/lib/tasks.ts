@@ -6,7 +6,8 @@ import { decryptText, encryptText } from '@/lib/crypto';
 
 export type TaskDto = {
   id: string;
-  title: string;
+  name: string;
+  description: string;
   completed: boolean;
   createdAt: number;
   updatedAt: number;
@@ -22,10 +23,15 @@ export function listTasksForUser(userId: string): TaskDto[] {
 
   return rows.map((row) => ({
     id: row.id,
-    title: decryptText({
-      ciphertext: row.titleEncrypted,
-      iv: row.iv,
-      authTag: row.authTag,
+    name: decryptText({
+      ciphertext: row.nameEncrypted,
+      iv: row.nameIv,
+      authTag: row.nameAuthTag,
+    }),
+    description: decryptText({
+      ciphertext: row.descriptionEncrypted,
+      iv: row.descriptionIv,
+      authTag: row.descriptionAuthTag,
     }),
     completed: row.completed,
     createdAt: row.createdAt.getTime(),
@@ -33,18 +39,26 @@ export function listTasksForUser(userId: string): TaskDto[] {
   }));
 }
 
-export function createTaskForUser(userId: string, title: string): TaskDto {
+export function createTaskForUser(userId: string, name: string, description: string): TaskDto {
   const now = new Date();
-  const encrypted = encryptText(title);
   const id = crypto.randomUUID();
+
+  const encryptedName = encryptText(name);
+  const encryptedDescription = encryptText(description);
 
   db.insert(tasks)
     .values({
       id,
       userId,
-      titleEncrypted: encrypted.ciphertext,
-      iv: encrypted.iv,
-      authTag: encrypted.authTag,
+
+      nameEncrypted: encryptedName.ciphertext,
+      nameIv: encryptedName.iv,
+      nameAuthTag: encryptedName.authTag,
+
+      descriptionEncrypted: encryptedDescription.ciphertext,
+      descriptionIv: encryptedDescription.iv,
+      descriptionAuthTag: encryptedDescription.authTag,
+
       completed: false,
       createdAt: now,
       updatedAt: now,
@@ -53,7 +67,8 @@ export function createTaskForUser(userId: string, title: string): TaskDto {
 
   return {
     id,
-    title,
+    name,
+    description,
     completed: false,
     createdAt: now.getTime(),
     updatedAt: now.getTime(),
@@ -82,10 +97,15 @@ export function updateTaskCompletionForUser(
 
   return {
     id: row.id,
-    title: decryptText({
-      ciphertext: row.titleEncrypted,
-      iv: row.iv,
-      authTag: row.authTag,
+    name: decryptText({
+      ciphertext: row.nameEncrypted,
+      iv: row.nameIv,
+      authTag: row.nameAuthTag,
+    }),
+    description: decryptText({
+      ciphertext: row.descriptionEncrypted,
+      iv: row.descriptionIv,
+      authTag: row.descriptionAuthTag,
     }),
     completed,
     createdAt: row.createdAt.getTime(),

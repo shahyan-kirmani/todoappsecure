@@ -18,7 +18,9 @@ export async function POST(request: Request) {
   try {
     const user = await requireUser();
     const body = createTaskSchema.parse(await request.json());
-    const task = createTaskForUser(user.id, body.title);
+
+    const task = createTaskForUser(user.id, body.name, body.description);
+
     return NextResponse.json({ task }, { status: 201 });
   } catch (error) {
     console.error('CREATE TASK ERROR:', error);

@@ -1,27 +1,29 @@
 import { z } from 'zod';
 
 export const signInSchema = z.object({
-  email: z.string().trim().toLowerCase().email(),
-  password: z.string().min(8).max(64),
+  email: z.string().email(),
+  password: z.string().min(8),
 });
 
-export const signUpSchema = z.object({
-  name: z.string().trim().min(2).max(60).optional().or(z.literal('')),
-  email: z.string().trim().toLowerCase().email(),
-  password: z.string().min(8).max(64),
-  confirmPassword: z.string().min(8).max(64),
-}).superRefine((data, ctx) => {
-  if (data.password !== data.confirmPassword) {
-    ctx.addIssue({
-      code: z.ZodIssueCode.custom,
-      path: ['confirmPassword'],
-      message: 'Passwords do not match.',
-    });
-  }
-});
+export const signUpSchema = z
+  .object({
+    name: z.string().min(2).max(100),
+    email: z.string().email(),
+    password: z.string().min(8),
+    confirmPassword: z.string().min(8),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: 'Passwords do not match.',
+    path: ['confirmPassword'],
+  });
 
 export const createTaskSchema = z.object({
-  title: z.string().trim().min(1).max(200),
+  name: z.string().trim().min(1, 'Task name is required.').max(150, 'Task name is too long.'),
+  description: z
+    .string()
+    .trim()
+    .min(1, 'Task description is required.')
+    .max(2000, 'Task description is too long.'),
 });
 
 export const updateTaskSchema = z.object({
