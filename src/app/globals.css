@@ -1,0 +1,78 @@
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #0b1020;
+  color: #ecf2ff;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(88, 129, 255, 0.22), transparent 35%),
+    linear-gradient(180deg, #0b1020 0%, #11172a 100%);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.container {
+  width: min(960px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(14px);
+}
+
+.input,
+.button {
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 12px 14px;
+}
+
+.input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.button {
+  background: linear-gradient(135deg, #5b7cff 0%, #7b5cff 100%);
+  color: white;
+  cursor: pointer;
+}
+
+.button.secondary {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.button.danger {
+  background: rgba(255, 74, 109, 0.16);
+  border-color: rgba(255, 74, 109, 0.3);
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
